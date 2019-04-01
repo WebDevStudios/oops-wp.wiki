@@ -38,7 +38,7 @@ Structures are abstract classes that can be extended during plugin and
 theme development, the result of which will become some kind of "thing"
 in WordPress - a post type, a shortcode, a widget, etc.
 
-#### Service
+#### [Service](https://github.com/WebDevStudios/oops-wp/blob/master/src/Structure/Service.php)
 A Service in OOPS-WP represents a functional component in WordPress.
 
 For instance, as a developer who is building a custom plugin for a client,
@@ -49,7 +49,7 @@ each of which would be represented by their own class file. The job of the
 service is to create each of those objects and to fire its hooks at
 runtime.
 
-#### ServiceRegistrar
+#### [ServiceRegistrar](https://github.com/WebDevStudios/oops-wp/blob/master/src/Structure/ServiceRegistrar.php)
 A ServiceRegistrar is an object that registers a collection of Services.
 
 Continuing with the ContentRegistrationService example above,
@@ -63,13 +63,13 @@ a CliService, and a SettingsService. The role of the ServiceRegistrar
 is to contain references to those individual services, creating their
 objects and triggering their WordPress hooks at runtime.
 
-#### PostType
+#### [PostType](https://github.com/WebDevStudios/oops-wp/blob/master/src/Structure/Content/PostType.php)
 The PostType class is an object that can be extended to quickly register
 a new custom post type. It provides a small set of arguments needed
 to hook the post type with WordPress, and requires that you define a
 slug and an array of labels that WordPress will need to load it.
 
-#### EditorBlock
+#### [EditorBlock](https://github.com/WebDevStudios/oops-wp/blob/master/src/Structure/Editor/EditorBlock.php)
 The EditorBlock class can be used when registering a new Gutenberg
 block with WordPress. It defines a set of abstract methods that your
 child class will define in order to give your blocks a type and paths
@@ -83,19 +83,19 @@ promote the L in SOLID - letting you switch out one kind of object for
 another in the future, so long as that new object still abides by the
 same interface.
 
-#### Hookable
+#### [Hookable](https://github.com/WebDevStudios/oops-wp/blob/master/src/Utility/Hookable.php)
 The Hookable interface requires a single method, `register_hooks`, which
 should be implemented by objects that need to hook into WordPress.
 The `register_hooks` method helps keep all of those hooks in one place
 within a class file.
 
-#### Registerable
+#### [Registerable](https://github.com/WebDevStudios/oops-wp/blob/master/src/Utility/Registerable.php)
 The Registerable interface can be used by classes that require some kind
 of "registration" with WordPress. Generally, these are objects that
 subsequently call some type of WordPress registration function, such as
 `register_post_type`, `register_taxonomy`, `add_shortcode`, etc.
 
-#### Runnable
+#### [Runnable](https://github.com/WebDevStudios/oops-wp/blob/master/src/Utility/Runnable.php)
 The Runnable interface requires a single method, `run`, which can be
 implemented by objects that need to trigger some kind of process after
 instantiation. This might be something like a plugin or `Service` object,
@@ -106,13 +106,13 @@ it, because boot-up logic that requires interaction with the WordPress
 APIs can be stored in here, allowing us to create new objects without
 tons of additional setup when writing tests.
 
-#### FilePathDependent
+#### [FilePathDependent](https://github.com/WebDevStudios/oops-wp/blob/master/src/Utility/FilePathDependent.php)
 The FilePathDependent trait can be used by objects that require some
 kind of reference to a file path. One such example is the `EditorBlock`
 class, which leverage this trait to indicate where the class is relative
 to its JavaScript and CSS assets.
 
-#### AssetsLocator
+#### [AssetsLocator](https://github.com/WebDevStudios/oops-wp/blob/master/src/Utility/AssetsLocator.php)
 The AssetsLocator interface can be implemented by objects that require
 some kind of URL reference to a file path. It differs from the
 FilePathDependent trait because the location of assets required by
