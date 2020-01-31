@@ -67,6 +67,17 @@ within WordPress. Objects extending this class must define both a `register` and
 method, the latter of which is required because all shortcodes must output something
 to the display. The _Shortcode_ class implements the _ShortcodeInterface_ interface.
 
+## Utilities introduced in 0.2.0
+### [Renderable](https://github.com/WebDevStudios/oops-wp/blob/master/src/Utility/Renderable.php)
+The _Renderable_ interface was introduced to allow implementing classes to uniformly
+declare how their data is output to a display. It requires a single method, `render`.
+The body of this method in implementing classes should contain logic which echoes
+or prints data to the screen, either via the use of a PHP `echo` statement, or
+by requiring templates which are subsequently output.
+
+In the 0.2.0 release, the _Shortcode_ class is one such structure which implements
+_Renderable_.
+
 ## Structures introduced in 0.1.0
 Structures are abstract classes that can be extended during plugin and
 theme development, the result of which will become some kind of "thing"
