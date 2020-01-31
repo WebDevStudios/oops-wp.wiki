@@ -61,6 +61,12 @@ It is possible that there may be other uses for this class in the future, both w
 OOPS-WP or within your own projects which use it. Any object that requires a slug,
 an array of arguments and an array of labels would be a candidate to extend this class.
 
+### [Shortcode](https://github.com/WebDevStudios/oops-wp/blob/master/src/Structure/Content/Shortcode.php)
+The _Shortcode_ class was introduced to facilitate registration of custom shortcodes
+within WordPress. Objects extending this class must define both a `register` and `render`
+method, the latter of which is required because all shortcodes must output something
+to the display. The _Shortcode_ class implements the _ShortcodeInterface_ interface.
+
 ## Structures introduced in 0.1.0
 Structures are abstract classes that can be extended during plugin and
 theme development, the result of which will become some kind of "thing"
