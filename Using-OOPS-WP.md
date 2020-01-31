@@ -43,6 +43,24 @@ deactivation routines, etc. In version 0.2.0, the _Plugin_ abstract class was in
 It extends the _ServiceRegistrar_ class, because the primary responsibility of the main plugin class is to instantiate the
 various services which the plugin itself provides.
 
+### [Taxonomy](https://github.com/WebDevStudios/oops-wp/blob/master/src/Structure/Content/Taxonomy.php)
+The _Taxonomy_ class is an object that can be extended to quickly register a new
+custom taxonomy. It provides an extremely limited set of default arguments necessary to hook
+the taxonomy into WordPress (that is, the labels that you are required to define), and
+will throw exceptions if any values are missing, such as the taxonomy slug or object types
+to which it's associated (e.g., post, attachment).
+
+### [ContentType](https://github.com/WebDevStudios/oops-wp/blob/master/src/Structure/Content/ContentType.php)
+The _ContentType_ class was introduced to define an abstract structure for objects that
+are responsible for registering content with WordPress in a unified way. Specifically,
+the _PostType_ and _Taxonomy_ classes each extend this class, because both post types
+and taxonomies require that you define a slug, an array of arguments, and an array
+of labels to register them with WordPress.
+
+It is possible that there may be other uses for this class in the future, both within
+OOPS-WP or within your own projects which use it. Any object that requires a slug,
+an array of arguments and an array of labels would be a candidate to extend this class.
+
 ## Structures introduced in 0.1.0
 Structures are abstract classes that can be extended during plugin and
 theme development, the result of which will become some kind of "thing"
