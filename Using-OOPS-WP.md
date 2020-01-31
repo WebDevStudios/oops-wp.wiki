@@ -33,6 +33,16 @@ so in 0.1.0, but moreso in future releases)
 - Leads to dependency inversion by promoting composition over inheritance.
 
 # OOPS-WP Structures and Utilities
+## Structures introduced in 0.2.0
+### [Plugin](https://github.com/WebDevStudios/oops-wp/blob/master/src/Structure/Plugin/Plugin.php)
+A _Plugin_ object is one that represents the primary class of a WordPress plugin.
+
+In future releases, the _Plugin_ abstract may be updated to include additional functionality that is specific
+to plugin registration, such as methods for retrieving methods from the plugin bootstrap file, default activation or
+deactivation routines, etc. In version 0.2.0, the _Plugin_ abstract class was introduced primarily for lexical reasons.
+It extends the _ServiceRegistrar_ class, because the primary responsibility of the main plugin class is to instantiate the
+various services which the plugin itself provides.
+
 ## Structures introduced in 0.1.0
 Structures are abstract classes that can be extended during plugin and
 theme development, the result of which will become some kind of "thing"
