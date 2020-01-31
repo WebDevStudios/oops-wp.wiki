@@ -78,6 +78,22 @@ by requiring templates which are subsequently output.
 In the 0.2.0 release, the _Shortcode_ class is one such structure which implements
 _Renderable_.
 
+### Structure interfaces
+Some structure-specific interfaces were introduced in 0.2.0 to allow for some additional flexibility for engineers
+when scaffolding projects. These include:
+* [PluginInterface](https://github.com/WebDevStudios/oops-wp/blob/0.2.0/src/Structure/Plugin/PluginInterface.php)
+* [ContentTypeInterface](https://github.com/WebDevStudios/oops-wp/blob/0.2.0/src/Structure/Content/ContentTypeInterface.php)
+* [ShortcodeInterface](https://github.com/WebDevStudios/oops-wp/blob/0.2.0/src/Structure/Content/ShortcodeInterface.php)
+* [EditorBlockInterface](https://github.com/WebDevStudios/oops-wp/blob/0.2.0/src/Structure/Editor/EditorBlockInterface.php)
+
+The aforementioned S.O.L.I.D. principles dictate that we must rely on abstractions, not concretions, and that
+it's advisable to write code against an interface. Some of these interfaces may seem redundant, particularly in
+cases where they're nearly interchangeable with the abstract classes which implement them, such as _Plugin_. The rationale
+for this decision, however, is that a primary goal of this library is to allow engineers who use it decide what approach
+they want to take. It is certainly possible that one may want their concrete classes to implement the interfaces that
+OOPS-WP provides without necessarily extending the abstracts. Making these interfaces available provides them that
+flexibility.
+
 ## Structures introduced in 0.1.0
 Structures are abstract classes that can be extended during plugin and
 theme development, the result of which will become some kind of "thing"
